@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BTBite Server</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --neon:#00f7ff;
+ --pink:#ff0077;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Orbitron;}
+
+body{
+ background:#000;
+ color:white;
+ overflow-x:hidden;
+ position:relative;
+}
+
+/* BLUR */
+.bg-blur{
+ position:fixed;
+ width:320px;
+ height:320px;
+ border-radius:50%;
+ filter:blur(140px);
+ opacity:.6;
+ z-index:-1;
+}
+.bg1{background:#0040ff; top:10%; left:10%;}
+.bg2{background:#00f7ff; bottom:15%; right:15%;}
+.bg3{background:#001a66; top:50%; left:60%;}
+
+/* SCREENS */
+.screen{
+ min-height:100vh;
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ transition:opacity 1s, filter 1s;
+}
+.hidden{display:none;opacity:0;pointer-events:none;filter:blur(20px);}
+
+/* LOGIN */
+.login-box{
+ width:320px;
+ padding:40px;
+ text-align:center;
+ border-radius:18px;
+ background:linear-gradient(135deg,#000,#0040ff);
+ border:2px solid;
+ border-image:linear-gradient(45deg,#00f7ff,#ff0077) 1;
+ box-shadow:0 0 20px #00f7ff,0 0 40px #0040ff;
+}
+.login-box input{
+ width:100%;
+ padding:12px;
+ margin:10px 0;
+ background:black;
+ border:1px solid var(--neon);
+ color:white;
+ border-radius:8px;
+}
+.login-box button{
+ width:100%;
+ padding:12px;
+ background:linear-gradient(45deg,var(--neon),var(--pink));
+ border:none;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+/* TRANSITION */
+#transition{
+ position:fixed;
+ inset:0;
+ background:radial-gradient(circle,rgba(0,247,255,.2),black 70%);
+ animation:fog 2s infinite alternate;
+}
+@keyframes fog{from{filter:blur(0)}to{filter:blur(12px)}}
+
+/* HOME */
+#home{
+ display:block;
+ min-height:100vh;
+ justify-content:flex-start;
+}
+
+/* HEADER */
+header{
+ width:100%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ padding:15px 25px;
+ background:rgba(0,0,0,.6);
+ backdrop-filter:blur(10px);
+ z-index:10;
+}
+header h1{color:var(--neon);text-shadow:0 0 20px var(--neon);}
+#welcome{font-size:14px;text-shadow:0 0 10px var(--neon);}
+
+/* SEARCH */
+.search-box{
+ width:100%;
+ max-width:400px;
+ margin:0 auto 10px;
+}
+.search-box input{
+ width:100%;
+ padding:12px 15px;
+ border-radius:25px;
+ border:1px solid var(--neon);
+ background:black;
+ color:white;
+ outline:none;
+ box-shadow:0 0 15px rgba(0,247,255,.4);
+}
+
+/* GRID */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+ gap:25px;
+ width:100%;
+ max-width:1100px;
+ margin:20px auto;
+ padding:0 20px;
+}
+
+.card{
+ background:rgba(0,0,0,.75);
+ border-radius:18px;
+ overflow:hidden;
+ box-shadow:0 0 25px rgba(0,247,255,.25);
+ transition:.4s;
+}
+.card:hover{transform:scale(1.05)}
+.card img{
+ width:100%;
+ height:160px;
+ object-fit:contain;
+ background:#000;
+ padding:10px;
+}
+.card .content{padding:15px;text-align:center;}
+.card h3{text-transform:uppercase;font-size:14px;}
+.card button{
+ margin-top:10px;
+ width:100%;
+ padding:10px;
+ background:linear-gradient(45deg,var(--pink),var(--neon));
+ border:none;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+/* CONTACT */
+.contact{
+ margin:40px 0;
+ text-align:center;
+}
+.contact a{
+ display:inline-block;
+ margin:10px;
+ padding:12px 25px;
+ border:1px solid var(--neon);
+ border-radius:25px;
+ color:white;
+ text-decoration:none;
+ box-shadow:0 0 15px var(--neon);
+}
+.top-nav{
+ position:fixed;
+ top:10px;
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ gap:10px;
+ padding:8px 14px;
+ background:rgba(0,0,0,.6);
+ backdrop-filter:blur(10px);
+ border:1px solid var(--neon);
+ border-radius:30px;
+ z-index:50;
+}
+
+.top-nav button{
+ background:transparent;
+ border:none;
+ color:white;
+ padding:6px 14px;
+ border-radius:20px;
+ cursor:pointer;
+ font-size:13px;
+}
+
+.top-nav button:hover{
+ background:linear-gradient(45deg,var(--neon),var(--pink));
+ color:black;
+}
+.fav-btn{
+ margin-top:8px;
+ width:100%;
+ padding:8px;
+ background:black;
+ border:1px solid var(--pink);
+ color:white;
+ border-radius:10px;
+ cursor:pointer;
+ box-shadow:0 0 10px rgba(255,0,119,.5);
+}
+.fav-btn.active{
+ background:linear-gradient(45deg,var(--pink),var(--neon));
+}
+.footer {
+  text-align: center;
+  padding: 10px 0;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+
+  /* خلفية شبه شفافة + blur */
+  background-color: rgba(30, 144, 255, 0.5); /* DodgerBlue + 50% شفافية */
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  /* النص صافي (مش شفاف) */
+  color: white;
+
+  /* حواف ناعمة */
+  border-radius: 5px;
+
+  /* مسافة عن المحتوى */
+  margin-top: 20px;
+
+  /* shadow optional */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="bg-blur bg1"></div>
+<div class="bg-blur bg2"></div>
+<div class="bg-blur bg3"></div>
+
+<!-- HOME -->
+<div id="home" class="screen">
+
+<header>
+ <h1>BTBite Server</h1>
+<div id="welcome"></div>
+
+</header>
+
+<div class="top-nav">
+ <button onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">Search</button>
+ <button onclick="document.querySelector('.search-box').scrollIntoView({behavior:'smooth'})">Home</button>
+ <button onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+<button onclick="showAllGames(); setActiveBtn(this)">All Games</button>
+<button onclick="showFavGames(); setActiveBtn(this)">❤️ Favorites</button>
+</div>
+
+<!-- SEARCH -->
+<div class="search-box">
+ <input type="text" id="search" placeholder="🔍 Search game...">
+</div>
+
+<div class="grid" id="gamesSection">
+
+<div class="card"><img src="https://i.imgur.com/JligXKz.jpeg"><div class="content"><h3>Roblox Shop</h3><button onclick="openLink('https://wa.me/212719169159')">Shop Now</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/6hGCvGe.png"><div class="content"><h3>Valorant Shop</h3><button onclick="openLink('https://wa.me/212719169159')">Shop Now</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/AF1AEgq.jpeg"><div class="content"><h3>Fortnite</h3><button onclick="openLink('https://wa.me/212719169159')">Shop Now</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/6BvplB6.jpeg"><div class="content"><h3>Call Of Duty Shop</h3><button onclick="openLink('https://wa.me/212719169159')">Shop Now</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/b26ozBN.jpeg"><div class="content"><h3>Free Fire Shop</h3><button onclick="openLink('https://wa.me/212719169159')">Shop Now</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/kscQXWz.png"><div class="content"><h3>Apex Legends</h3><button onclick="openLink('https://wa.me/212719169159')">Shop Now</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/KQ7iNvq.jpeg"><div class="content"><h3>Cyberpunk 2077</h3><button onclick="openLink('https://www.filecrypt.cc/Container/13B91C18BF')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/RguA6Vv.png"><div class="content"><h3>The Last of Us Part II</h3><button onclick="openLink('https://gofile.io/d/gotpPY')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/TGJRnr7.jpeg"><div class="content"><h3>Dead Space 2</h3><button onclick="openLink('https://buzzheavier.com/bfsyvtm5elop')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/GkMHld2.jpeg"><div class="content"><h3>Forza Horizon 5</h3><button onclick="openLink('https://gofile.io/d/k7FQEE')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/C7WAX9p.jpeg"><div class="content"><h3>FIFA 23 Ultimate Team</h3><button onclick="openLink('https://buzzheavier.com/zmasjuexf733')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/9eJV7z7.jpeg"><div class="content"><h3>Inside The backrooms</h3><button onclick="openLink('https://gofile.io/d/inqLvK')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/LPmineg.jpeg"><div class="content"><h3>Among us</h3><button onclick="openLink('https://buzzheavier.com/84cc0lz1g62b')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/oALCupO.png"><div class="content"><h3>Gta V</h3><button onclick="openLink('https://buzzheavier.com/ouvyovqmuez0')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/8k1GU3x.jpeg"><div class="content"><h3>Tiny Bunny</h3><button onclick="openLink('https://gofile.io/d/9VRBs0')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+<div class="card"><img src="https://i.imgur.com/EnENwYG.jpeg"><div class="content"><h3>Phasmophobia</h3><button onclick="openLink('https://buzzheavier.com/69shi1qq3g0c')">Free Download</button><button class="fav-btn" onclick="toggleFav(this)">🤍 Favorite</button></div></div>
+
+</div>
+
+<div class="contact" id="contactSection">
+ <a href="https://wa.me/212719169159" target="_blank">WhatsApp</a>
+ <a href="https://discord.com/users/27w8" target="_blank">Discord</a>
+ <a href="https://instagram.com/__n4g2" target="_blank">Instagram</a>
+</div>
+
+</div>
+
+<script>
+
+function openLink(l){window.open(l,"_blank");}
+
+/* BLUR AUTO */
+let t=0;
+setInterval(()=>{
+ t+=0.01;
+ document.querySelectorAll(".bg-blur").forEach((b,i)=>{
+  b.style.transform=`translate(${Math.sin(t+i)*40}px,${Math.cos(t+i)*40}px)`;
+ });
+},30);
+
+/* SEARCH */
+document.getElementById("search").addEventListener("keyup",function(){
+ let value=this.value.toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+  let title=card.querySelector("h3").innerText.toLowerCase();
+  card.style.display=title.includes(value)?"block":"none";
+ });
+});
+function goHome(){
+ document.getElementById("gameGrid").scrollIntoView({behavior:"smooth"});
+}
+
+function goSearch(){
+ document.querySelector(".search-box").scrollIntoView({behavior:"smooth"});
+}
+
+function goContact(){
+ document.querySelector(".contact").scrollIntoView({behavior:"smooth"});
+}
+function toggleFav(btn){
+ let title = btn.parentElement.querySelector("h3").innerText;
+ let favs = JSON.parse(localStorage.getItem("favs")) || [];
+
+ if(favs.includes(title)){
+  favs = favs.filter(f => f !== title);
+  btn.classList.remove("active");
+  btn.innerText = "🤍 Favorite";
+ }else{
+  favs.push(title);
+  btn.classList.add("active");
+  btn.innerText = "❤️ Favorited";
+ }
+
+ localStorage.setItem("favs", JSON.stringify(favs));
+}
+
+/* Load favorites on refresh */
+window.addEventListener("load",()=>{
+ let favs = JSON.parse(localStorage.getItem("favs")) || [];
+ document.querySelectorAll(".fav-btn").forEach(btn=>{
+  let title = btn.parentElement.querySelector("h3").innerText;
+  if(favs.includes(title)){
+   btn.classList.add("active");
+   btn.innerText = "❤️ Favorited";
+  }
+ });
+});
+function showFavGames() {
+  const favs = getFavs(); // من localStorage
+  const favTitles = favs.map(f => f.title);
+
+  document.querySelectorAll(".card").forEach(card => {
+    const title = card.querySelector("h3").innerText;
+
+    if (favTitles.includes(title)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+function showAllGames() {
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display = "block";
+  });
+}
+function setActiveBtn(btn){
+  document.querySelectorAll(".top-nav button")
+    .forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+</script>
+<footer class="footer">
+  Site created by Omar  12 / 17 / 2025
+</footer>
+</body>
+</html>
